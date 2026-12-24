@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocVerse Day 2 assessment</title>
+<meta name="description" content="Online test portal for the DocVerse Day 2 multiple-choice assessment: 30 questions on Google Business Profile, the Apollo 24|7 Doctor App, the Apollo Pharmacy network, store formats, Rx flow and design guidelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#eaf5ef);--mut:light-dark(#4d5a53,#9fb5aa);--em:#00a86b;--emd:light-dark(#007a4e,#3ed79c);--pk:light-dark(#ffd6e0,#4a2430);--line:light-dark(#d9e3de,#1d3a2c);--card:light-dark(#f4faf7,#0a2117);--bad:light-dark(#c0263b,#ff8a99)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+button,input,select{font:inherit}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.go{background:var(--em);border-color:var(--em);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-visible,.dot:focus-visible{outline:3px solid var(--emd);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.err{color:var(--bad);font-size:14px;min-height:1.4em;margin:6px 0 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--em);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.top b{font-weight:800;font-size:18px}
+.top button{background:none;border:2px solid #fff;color:#fff;border-radius:8px;min-height:40px;padding:6px 14px;font-weight:700;cursor:pointer}
+</style>
+<header class="top"><div class="wrap"><b>Candidate Assessment</b> <span style="font-weight:500;opacity:.9">· Online Test Portal</span><a id="adminBtn" href="#" target="_blank" rel="noopener" style="color:#fff;border:2px solid #fff;border-radius:8px;padding:8px 14px;font-weight:700;text-decoration:none">Admin</a></div></header>
+
+<style>
+.start{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:calc(100vh - 60px)}
+.start .intro{background:var(--pk);padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.start h1{font-size:clamp(34px,5vw,52px)}
+.start .intro p{margin:0;max-width:34em;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--bg);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.start form{padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:16px;justify-content:center;max-width:560px}
+.start label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.start input,.start select{min-height:48px;padding:10px 14px;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.start .active{border:2px solid var(--ink);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.start .active span{font-size:14px;font-weight:700;color:var(--mut)}
+.start .active b{font-size:18px;font-weight:800}
+.start .note{font-size:14px;color:var(--mut);margin:0}
+@media(max-width:760px){.start{grid-template-columns:minmax(0,1fr);min-height:0}}
+</style>
+<section id="vStart" class="start">
+  <div class="intro">
+    <h1>DocVerse Day 2 assessment</h1>
+    <p>Fill in your details and press <b>Start test</b>. Each test can be attempted only once, so submit only when you're done.</p>
+    <ul class="facts"><li>30 questions</li><li>6 sections</li><li>1 mark per correct answer</li><li>No negative marking</li></ul>
+  </div>
+  <form id="startForm" novalidate>
+    <h2>Candidate details</h2>
+    <label>Employee code<input id="emp" autocomplete="off" required></label>
+    <label>Mobile number<input id="mob" inputmode="numeric" maxlength="10" required></label>
+    <label>Full name<input id="nm" autocomplete="name" required></label>
+    <div class="active"><span>Today's test</span><b id="actName">Loading…</b></div>
+    <button class="btn go" id="startBtn" type="submit">Start test</button>
+    <p class="err" id="startErr" role="alert"></p>
+    <p class="note">Your answers and score are saved for the training team.</p>
+  </form>
+</section>
+
+<style>
+.quiz{padding:clamp(20px,4vw,40px) 0 56px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qhead .who{font-size:14px;color:var(--mut)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:24px}
+.prog i{display:block;height:100%;background:var(--em);width:0;transition:width .25s}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(20px,3vw,40px)}
+.qcard{border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.qcard .sec{background:var(--pk);padding:10px 20px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qcard .body{padding:clamp(18px,3vw,32px)}
+.qcard h2{font-size:clamp(22px,2.6vw,28px);line-height:1.25;margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px}
+.opt:hover{border-color:var(--em)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:800;font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--em);background:var(--card)}
+.opt[aria-pressed=true] .l{background:var(--em);border-color:var(--em);color:#fff}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}
+.side{display:flex;flex-direction:column;gap:14px}
+.side h3{font-size:16px}
+.dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dot{aspect-ratio:1;min-height:36px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+.dot.done{background:var(--em);border-color:var(--em);color:#fff}
+.dot.cur{border-color:var(--ink)}
+.legend{font-size:13px;color:var(--mut);margin:0}
+@media(max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}.dots{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:480px){.dots{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:10}
+.modal div{background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:24px;max-width:420px;display:flex;flex-direction:column;gap:14px}
+.modal p{margin:0}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;flex-direction:row;padding:0;border:0;max-width:none}
+</style>
+<section id="vQuiz" class="quiz" hidden>
+  <div class="wrap">
+    <div class="qhead"><h2 id="qTitle"></h2><span class="who" id="qWho"></span></div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="qgrid">
+      <div>
+        <div class="qcard">
+          <div class="sec"><span id="qSec"></span><span id="qCount"></span></div>
+          <div class="body"><h2 id="qText"></h2><div class="opts" id="opts" role="group" aria-label="Answer options"></div></div>
+        </div>
+        <div class="nav">
+          <button class="btn alt" id="prevBtn" type="button">← Previous</button>
+          <button class="btn" id="nextBtn" type="button">Next →</button>
+        </div>
+      </div>
+      <aside class="side">
+        <h3>Questions · <span id="ansCount">0</span> answered</h3>
+        <div class="dots" id="dots"></div>
+        <p class="legend">Green: answered. Tap a number to jump to it.</p>
+        <button class="btn go" id="submitBtn" type="button">Submit test</button>
+      </aside>
+    </div>
+  </div>
+  <div class="modal" id="confirm" hidden><div role="dialog" aria-modal="true" aria-labelledby="cfT">
+    <h3 id="cfT">Submit test?</h3><p id="cfMsg"></p>
+    <div class="row"><button class="btn alt" id="cfNo" type="button">Keep answering</button><button class="btn go" id="cfYes" type="button">Submit</button></div>
+  </div></div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 60px)}
+.res .big{background:var(--em);color:#fff;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.res .big .pct{font-size:clamp(72px,12vw,140px);font-weight:800;line-height:1}
+.res .big h1{font-size:clamp(28px,4vw,44px)}
+.res .big p{margin:0;font-size:17px}
+.res .stats{padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kv div{background:var(--pk);border-radius:14px;padding:16px 18px}
+.kv span{display:block;font-size:14px;font-weight:700}
+.kv b{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.1}
+.save{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px}
+.save.bad{color:var(--bad)}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr);min-height:0}}
+</style>
+<section id="vRes" class="res" hidden>
+  <div class="big"><span class="pct" id="rPct"></span><h1 id="rHead"></h1><p id="rWho"></p></div>
+  <div class="stats">
+    <h2>Score summary</h2>
+    <div class="kv">
+      <div><span>Score</span><b id="rScore">0</b></div>
+      <div><span>Total questions</span><b id="rTotal">0</b></div>
+      <div><span>Attempted</span><b id="rAtt">0</b></div>
+      <div><span>Correct</span><b id="rCor">0</b></div>
+    </div>
+    <div class="save" id="saveBox"><span id="saveMsg">Saving your record…</span><button class="btn alt" id="retryBtn" type="button" hidden>Retry saving</button></div>
+    <button class="btn" id="homeBtn" type="button">Back to start</button>
+  </div>
+</section>
+
+
+<script>const TESTS=[{"day": 2, "qs": [{"sec": "Google Business Profile Basics & Optimisation", "q": "On a Google Business Profile, which photo tab holds photos that the clinic (or we) added and can edit?", "o": ["All", "By owner", "Street View & 360°", "Latest"]}, {"sec": "Google Business Profile Basics & Optimisation", "q": "Who adds the \"Street View & 360°\" images on a Google Business Profile?", "o": ["The clinic owner", "Patients who visit the clinic", "Google", "The Apollo 24|7 team"]}, {"sec": "Google Business Profile Basics & Optimisation", "q": "On a doctor's profile, the line \"General practitioner in Hyderabad, Telangana\" under the reviews is which element?", "o": ["Business description", "Service area", "Business name", "Primary category / speciality"]}, {"sec": "Google Business Profile Basics & Optimisation", "q": "Which of these was NOT shown as an element of GBP optimisation in the deck?", "o": ["Patient case studies", "Service area", "Business category and description", "Products and services"]}, {"sec": "Apollo 24|7 Doctor App", "q": "In the Doctor App's Ratings & Reviews section, which filter helps a doctor find reviews that still need a reply?", "o": ["All", "Responded", "Not Responded", "Latest"]}, {"sec": "Apollo 24|7 Doctor App", "q": "What does the IVR CRM Dashboard in the Doctor App mainly show?", "o": ["Monthly revenue and consultation fees", "Calls received and appointments booked, with options to book an appointment or call the patient back", "Google search ranking and profile views", "Prescriptions sent to the pharmacy"]}, {"sec": "Apollo Pharmacy Network (FY 25-26)", "q": "After South (about 64% of stores), which zone has the next-largest share of Apollo Pharmacy stores?", "o": ["North", "West", "Central", "East"]}, {"sec": "Apollo Pharmacy Network (FY 25-26)", "q": "Which state has the most Apollo Pharmacy stores?", "o": ["Tamil Nadu", "Karnataka", "Andhra Pradesh", "Telangana"]}, {"sec": "Apollo Pharmacy Network (FY 25-26)", "q": "Which statement about Apollo Pharmacy's market share is correct?", "o": ["6% of the organised retail pharmacy market and 55% of the overall pharma market", "64% of the organised retail market by turnover only", "55% of the organised retail pharmacy market (by store count and turnover) and about 6% of the overall pharma market", "40% of the organised retail market and 10% of the overall pharma market"]}, {"sec": "Apollo Pharmacy Network (FY 25-26)", "q": "Through its Omni play, what share of India's pin codes can Apollo Pharmacy serve within 24 hours?", "o": ["40%", "60%", "55%", "75%"]}, {"sec": "Apollo Pharmacy Network (FY 25-26)", "q": "Which of these is a 5-year goal for Apollo Pharmacy?", "o": ["Grow from 7,492 to 15,000 stores", "Raise online share from 15% to 25%", "Enter 50 new countries", "Grow from 7,000 to 10,000 stores and raise online share from 10% to 15% by FY29-30"]}, {"sec": "Apollo Pharmacy Network (FY 25-26)", "q": "What is Apollo Pharmacy's revenue goal?", "o": ["₹13,750 Cr to ₹30,000 Cr", "₹10,000 Cr to ₹20,000 Cr", "₹23,000 Cr to ₹30,000 Cr", "₹13,750 Cr to ₹25,000 Cr"]}, {"sec": "Apollo Pharmacy Network (FY 25-26)", "q": "How does the deck rank Apollo Pharmacy?", "o": ["India's No. 1 and the world's top 10", "Asia's No. 3 and the world's top 5", "Asia's largest network and one of the world's top 3 retail pharmacies", "The world's largest retail pharmacy"]}, {"sec": "Apollo Pharmacy Network (FY 25-26)", "q": "In the network numbers, what does \"3.30+ Cr\" stand for?", "o": ["Total transactions", "Omni home deliveries", "Retail space in square feet", "Health camps held"]}, {"sec": "Apollo Pharmacy Network (FY 25-26)", "q": "Which set of numbers about Apollo Pharmacy's reach is correct?", "o": ["27 states, 1,200+ cities and towns, 3.4 million sq ft of retail space", "29 states, 1,000+ cities, 4.3 million sq ft", "27 states, 2,100+ cities, 3.4 million sq ft", "25 states, 1,200+ cities, 2.3 million sq ft"]}, {"sec": "Store Formats & Store Persona", "q": "In the format structure, which category does \"Pharmacy managed on lease\" fall under?", "o": ["Retail: High Street / Neighbourhood", "Retail: Others", "Expert format", "Hospital based"]}, {"sec": "Store Formats & Store Persona", "q": "Which format sits under \"High Street / Neighbourhood\" retail, not under \"Others\"?", "o": ["Travel Retail", "Corporate", "Bigger Store", "Gated"]}, {"sec": "Store Formats & Store Persona", "q": "Which description of the typical Apollo Pharmacy store persona is correct?", "o": ["500 sq ft, 12-hour working day, self-service only", "About 300 sq ft, open 16 or 24 hours, walk-in and closed formats", "About 300 sq ft, open 24 hours only, walk-in format only", "1,000 sq ft, open 16 hours, closed format only"]}, {"sec": "Store Formats & Store Persona", "q": "In the store product mix, what do \"PL\" and \"H&B\" stand for?", "o": ["PL = Apollo Brands (private label); H&B = wellness brands (Holland & Barrett)", "PL = Pharma Line; H&B = Health & Beauty", "PL = Prescription List; H&B = Hospital & Billing", "PL = Product Launch; H&B = Home & Baby"]}, {"sec": "Store Formats & Store Persona", "q": "About how many Apollo Pharmacy stores operate inside hospitals?", "o": ["25+", "50+", "75+", "100+"]}, {"sec": "Clinic Touchpoints, Rx Flow & Store Systems", "q": "In the \"Touchpoint at Clinic – WhatsApp Flow\", who sends the Rx image and patient number on WhatsApp?", "o": ["The patient", "The doctor", "The clinic secretary", "The pharmacist"]}, {"sec": "Clinic Touchpoints, Rx Flow & Store Systems", "q": "What does the Apollo WhatsApp handle do with the Rx image and patient number it receives?", "o": ["Reads the prescription and turns the medicines into an order automatically", "Doesn't parse or extract any data; it passes the raw image and number along as-is", "Checks the dosage and sends it back to the doctor", "Sends the patient a bill straight away"]}, {"sec": "Clinic Touchpoints, Rx Flow & Store Systems", "q": "How is the Rx sent to the nearest pharmacy in the WhatsApp flow?", "o": ["Through the Secretary – Doctor – Store mapping", "Through the patient's GPS location", "Through the pin code the patient enters", "The pharmacist picks it manually from a shared group"]}, {"sec": "Clinic Touchpoints, Rx Flow & Store Systems", "q": "Why does the Rx scanning device (APO) at the store have POS and customer-facing monitors mounted on top of it?", "o": ["To show ads to customers", "To let customers scan prescriptions themselves", "To link the device to Google Business Profile", "To save space at the counter"]}, {"sec": "Clinic Touchpoints, Rx Flow & Store Systems", "q": "In the Lite POS (OMS Orders screen), how does the pharmacist see the Rx image a clinic sent?", "o": ["By checking the WhatsApp group on the store phone", "By printing it from the email inbox", "By clicking the \"View Prescription\" button", "By asking the patient to show it"]}, {"sec": "Clinic Touchpoints, Rx Flow & Store Systems", "q": "What is the right order of the QR code flow on the doctor screen?", "o": ["Scan QR → Google Maps → Apollo 24|7 app → payment", "Scan QR → \"Near By Doctors\" page with doctor details and Book Appointment → doctor's Google Maps listing", "Scan QR → WhatsApp chat with the pharmacy → home delivery", "Scan QR → doctor's personal website → call the clinic"]}, {"sec": "Clinic Touchpoints, Rx Flow & Store Systems", "q": "When a patient scans the QR code on the doctor's Rx pad, what two options does the redirection page give?", "o": ["Call or visit a nearby Apollo Pharmacy store, or get medicines delivered (order online)", "Book a follow-up, or rate the doctor", "Get a lab test, or have a teleconsultation", "Download the prescription, or share it on WhatsApp"]}, {"sec": "Rx & Signage Design Guidelines", "q": "Which of these is NOT part of the Signage design?", "o": ["Clinic logo", "Clinic name", "QR code", "Clinic address"]}, {"sec": "Rx & Signage Design Guidelines", "q": "Which of these can NOT be shown on the Rx design?", "o": ["Doctor's medical registration number", "Nearest Apollo Pharmacy address", "Clinic timings and consultation fees", "One or two contact numbers, as the doctor prefers"]}, {"sec": "Rx & Signage Design Guidelines", "q": "Which statement about Rx and signage design changes is correct?", "o": ["Unlimited revisions are allowed until printing", "Up to 1–2 revisions are allowed after the first design is approved, and no changes are accepted once it's sent for printing", "Changes can be made after printing for an extra fee", "Doctors can send their own designs if Apollo approves them"]}]}];
+const KEYS={"2":"BCDACBDACBDACBADCBADCBADCBADCB"};</script>
+<script>
+/* ===== SETTINGS: replace the CONFIG line with the one from the setup script's log.
+   To close the test, change "openTest":2 to "openTest":0. ===== */
+const CONFIG = {"openTest":2,"formId":"1FAIpQLSf_AGydGX4X0eMx0CoDCXW7a_ozXcMk6SsUfqZ4ILfNRA1CPg","entries":{"emp":"entry.1234578766","name":"entry.2047592978","mobile":"entry.825234571","test":"entry.928435528","total":"entry.1363487991","attempted":"entry.863943485","correct":"entry.231459774","pct":"entry.856885768","answers":"entry.1569263157","at":"entry.998548227"},"sheetUrl":"https://docs.google.com/spreadsheets/d/176rLvACq4Ig4bd_DAB5xgqaK4ySMEShS_n4gsBMujfo/edit"};
+</script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const views = ['vStart', 'vQuiz', 'vRes'];
+const show = (v) => { views.forEach((x) => { $(x).hidden = x !== v; }); window.scrollTo(0, 0); };
+const L = 'ABCD';
+const DAYNAMES = {2: 'Day 2 – MCQ: Google Business Profile, Doctor App, pharmacy network, store formats, Rx flow & design'};
+const activeDay = +CONFIG.openTest === 2 ? 2 : 0;
+const ready = /^[\w-]{20,}$/.test(CONFIG.formId) && Object.values(CONFIG.entries).every((v) => /^entry\.\d{3,}$/.test(v));
+let S = null, pending = null;
+
+if (/^https:\/\/docs\.google\.com\//.test(CONFIG.sheetUrl)) $('adminBtn').href = CONFIG.sheetUrl; else $('adminBtn').hidden = true;
+$('actName').textContent = activeDay ? DAYNAMES[activeDay] : 'No test is open right now. Please check with your trainer.';
+$('startBtn').disabled = !activeDay;
+if (!ready) $('startErr').textContent = 'This test isn\'t connected to its results form yet.';
+
+const doneKey = (emp, day) => 'docverse-day2mcq-done-' + emp.toLowerCase();
+const wasDone = (emp, day) => { try { return !!localStorage.getItem(doneKey(emp, day)); } catch (e) { return false; } };
+const markDone = (emp, day) => { try { localStorage.setItem(doneKey(emp, day), '1'); } catch (e) {} };
+
+/* Start */
+$('mob').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); });
+$('startForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const emp = $('emp').value.trim(), mob = $('mob').value.trim(), nm = $('nm').value.trim(), err = $('startErr');
+  if (!ready) { err.textContent = 'This test isn\'t connected to its results form yet.'; return; }
+  if (!activeDay) { err.textContent = 'No test is open right now. Please check with your trainer.'; return; }
+  if (!emp || !nm || !/^\d{10}$/.test(mob)) { err.textContent = 'Enter your employee code, a 10-digit mobile number and your full name.'; return; }
+  if (wasDone(emp, activeDay)) { err.textContent = 'You have already taken the Day ' + activeDay + ' test. It can be attempted only once.'; return; }
+  err.textContent = '';
+  S = { emp, mob, nm, day: activeDay, i: 0, ans: Array(30).fill(null) };
+  $('qTitle').textContent = 'Day ' + S.day + ' test';
+  $('qWho').textContent = nm + ' · ' + emp;
+  buildDots(); renderQ(); show('vQuiz');
+});
+
+/* Quiz */
+function qset() { return TESTS.find((t) => t.day === S.day).qs; }
+function buildDots() {
+  $('dots').replaceChildren(...qset().map((_, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dot'; b.textContent = i + 1;
+    b.setAttribute('aria-label', 'Question ' + (i + 1)); b.addEventListener('click', () => { S.i = i; renderQ(); }); return b;
+  }));
+}
+function renderQ() {
+  const qs = qset(), q = qs[S.i];
+  $('qSec').textContent = q.sec;
+  $('qCount').textContent = (S.i + 1) + ' / ' + qs.length;
+  $('qText').textContent = (S.i + 1) + '. ' + q.q;
+  $('opts').replaceChildren(...q.o.map((o, k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+    b.setAttribute('aria-pressed', String(S.ans[S.i] === k));
+    const l = document.createElement('span'); l.className = 'l'; l.textContent = L[k];
+    const t = document.createElement('span'); t.textContent = o;
+    b.append(l, t);
+    b.addEventListener('click', () => { S.ans[S.i] = S.ans[S.i] === k ? null : k; renderQ(); });
+    return b;
+  }));
+  $('prevBtn').disabled = S.i === 0;
+  $('nextBtn').disabled = S.i === qs.length - 1;
+  const done = S.ans.filter((a) => a !== null).length;
+  $('ansCount').textContent = done;
+  $('progBar').style.width = (done / qs.length * 100) + '%';
+  [...$('dots').children].forEach((d, i) => { d.classList.toggle('done', S.ans[i] !== null); d.classList.toggle('cur', i === S.i); });
+}
+$('prevBtn').addEventListener('click', () => { if (S.i > 0) { S.i--; renderQ(); } });
+$('nextBtn').addEventListener('click', () => { if (S.i < qset().length - 1) { S.i++; renderQ(); } });
+document.addEventListener('keydown', (e) => {
+  if ($('vQuiz').hidden || !$('confirm').hidden || /INPUT|SELECT/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') $('nextBtn').click();
+  if (e.key === 'ArrowLeft') $('prevBtn').click();
+  const k = 'abcd'.indexOf(e.key.toLowerCase()); if (k >= 0) { S.ans[S.i] = k; renderQ(); }
+});
+window.addEventListener('beforeunload', (e) => { if (S || pending) { e.preventDefault(); e.returnValue = ''; } });
+$('submitBtn').addEventListener('click', () => {
+  const left = S.ans.filter((a) => a === null).length;
+  $('cfMsg').textContent = left ? 'You have ' + left + ' unanswered question' + (left > 1 ? 's' : '') + '. You can\'t change answers after submitting.' : 'You can\'t change answers after submitting.';
+  $('confirm').hidden = false; $('cfYes').focus();
+});
+$('cfNo').addEventListener('click', () => { $('confirm').hidden = true; });
+$('cfYes').addEventListener('click', () => { $('confirm').hidden = true; finish(); });
+
+/* Result */
+function finish() {
+  const key = KEYS[S.day];
+  const letters = S.ans.map((a) => (a === null ? '-' : L[a])).join('');
+  const attempted = S.ans.filter((a) => a !== null).length;
+  const correct = [...letters].filter((l, i) => l === key[i]).length;
+  const total = key.length, pct = Math.round(correct / total * 100);
+  const at = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+  $('rPct').textContent = pct + '%';
+  $('rHead').textContent = pct >= 60 ? 'Well done, ' + S.nm.split(' ')[0] + '!' : 'Test submitted';
+  $('rWho').textContent = 'Day ' + S.day + ' test · ' + S.nm + ' · ' + S.emp;
+  $('rScore').textContent = correct + ' / ' + total;
+  $('rTotal').textContent = total; $('rAtt').textContent = attempted; $('rCor').textContent = correct;
+  pending = { emp: S.emp, name: S.nm, mobile: S.mob, test: 'Day ' + S.day, total, attempted, correct, pct, answers: letters, at, day: S.day };
+  S = null;
+  show('vRes'); save();
+}
+async function save() {
+  const box = $('saveBox'), msg = $('saveMsg'), rb = $('retryBtn');
+  box.classList.remove('bad'); msg.textContent = 'Saving your record…'; rb.hidden = true;
+  const body = new URLSearchParams();
+  Object.entries(CONFIG.entries).forEach(([k, id]) => body.append(id, String(pending[k])));
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    // Google Forms doesn't send a readable reply to other websites, so a completed request counts as saved.
+    await fetch('https://docs.google.com/forms/d/e/' + CONFIG.formId + '/formResponse', { method: 'POST', mode: 'no-cors', body, signal: ctrl.signal });
+    markDone(pending.emp, pending.day);
+    msg.textContent = 'Your record has been saved.'; pending = null;
+  } catch (e) {
+    box.classList.add('bad'); msg.textContent = 'Couldn\'t save your record. Check your connection and press Retry saving.'; rb.hidden = false;
+  } finally { clearTimeout(t); }
+}
+$('retryBtn').addEventListener('click', save);
+$('homeBtn').addEventListener('click', () => {
+  if (pending) { $('saveMsg').textContent = 'Your test is not saved yet. Press Retry saving first.'; return; }
+  $('startForm').reset(); show('vStart');
+});
+}
+</script>
+</body>
+</html>
